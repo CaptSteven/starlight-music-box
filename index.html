@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Starlight Music Box · Turn Any X Post Into a Celestial Melody</title>
+    <meta name="description" content="Append any X post URL to turn views, likes, reposts, and real replies into an interactive Swiss-style celestial music box." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Starlight Music Box · Every X Post Has a Hidden Melody" />
+    <meta property="og:description" content="Views paint the starlight, likes engrave the melody, reposts weave the chords, and every real reply chimes on the brass comb." />
+    <meta property="og:image" content="https://captsteven.github.io/starlight-music-box/poster.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Starlight Music Box · Every X Post Has a Hidden Melody" />
+    <meta name="twitter:description" content="Append any X post URL to hear your thread played on a glowing 16-tine celestial music box." />
+    <meta name="twitter:image" content="https://captsteven.github.io/starlight-music-box/poster.png" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main id="stage" aria-label="Interactive celestial music box disc"></main>
+
+    <!-- Minimal top-left ambient header -->
+    <header id="brand-badge" class="hud-element">
+      <div class="brand-row">
+        <span class="brand-star" aria-hidden="true">✦</span>
+        <h1 class="brand-title">Starlight Music Box</h1>
+        <span id="theme-tag" class="theme-tag">Celestial Gold</span>
+      </div>
+      <div class="brand-meta">
+        <span id="meta-code" class="meta-code">DISC № 0000</span>
+        <span class="meta-sep">·</span>
+        <span id="meta-scale">D Major9 · Heirloom Box</span>
+      </div>
+      <div id="meta-source" class="meta-source">Append any X post URL · Every thread plays its own melody</div>
+    </header>
+
+    <!-- Top-right subtle interaction hint -->
+    <div id="gesture-hint" class="gesture-hint hud-element">Drag disc to wind · Tap ✦ to pluck a reply</div>
+
+    <!-- Soft first-visit audio unlock prompt -->
+    <button id="sound-prompt" class="sound-prompt hud-element" type="button">
+      <span class="sound-prompt-icon" aria-hidden="true">♪</span>
+      <span>Tap to unlock music box audio</span>
+    </button>
+
+    <!-- Singing reply lyric spotlight (illuminates smoothly whenever a reply pin strikes the comb) -->
+    <section id="lyric-stage" class="lyric-stage hud-element" aria-live="polite">
+      <div id="lyric-card" class="lyric-card">
+        <span class="lyric-star" aria-hidden="true">✦</span>
+        <p id="lyric-text" class="lyric-text">Every X post carries a hidden melody waiting to be spun…</p>
+        <div class="lyric-meta">
+          <span id="lyric-author" class="lyric-author">@starlight_box</span>
+          <span id="lyric-likes" class="lyric-likes"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating X Post & Disc Composer drawer -->
+    <section id="music-panel" class="music-panel hud-element" aria-label="X post music box controls" hidden>
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">Engrave an X Post Disc</div>
+          <div id="bound-post-label" class="panel-subtitle">Append any X link to the URL, or paste a post below</div>
+        </div>
+        <button id="btn-close-panel" class="icon-mini" type="button" title="Close panel" aria-label="Close panel">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Paste X post URL -->
+      <form id="x-form" class="input-row" autocomplete="off">
+        <input
+          id="x-input"
+          class="text-input"
+          type="text"
+          placeholder="Paste an X post URL (x.com/user/status/...)…"
+          aria-label="X post URL"
+        />
+        <button id="btn-x-sync" class="action-btn" type="submit">Compose</button>
+      </form>
+      <div id="x-status" class="status-msg" aria-live="polite"></div>
+
+      <!-- 4-metric musical mapping chips -->
+      <div class="metric-grid">
+        <div class="metric-chip">
+          <span class="m-sym sym-sky">✦</span>
+          <span class="m-label">Views · Sky</span>
+          <strong id="val-views" class="m-val">84.2K</strong>
+        </div>
+        <div class="metric-chip">
+          <span class="m-sym sym-melody">♪</span>
+          <span class="m-label">Likes · Tune</span>
+          <strong id="val-likes" class="m-val">3.5K</strong>
+        </div>
+        <div class="metric-chip">
+          <span class="m-sym sym-chord">◎</span>
+          <span class="m-label">Reposts · Harm</span>
+          <strong id="val-reposts" class="m-val">620</strong>
+        </div>
+        <div class="metric-chip">
+          <span class="m-sym sym-reply">✧</span>
+          <span class="m-label">Replies · Chime</span>
+          <strong id="val-replies" class="m-val">128</strong>
+        </div>
+      </div>
+
+      <!-- Pin a custom wish/comment right onto the rotating disc -->
+      <form id="note-form" class="input-row" autocomplete="off">
+        <input
+          id="note-input"
+          class="text-input"
+          type="text"
+          maxlength="84"
+          placeholder="Write a note to engrave & chime on the disc…"
+          aria-label="Compose a custom reply note"
+        />
+        <button class="action-btn" type="submit">Pin Note</button>
+      </form>
+
+      <!-- Share & try real X post -->
+      <div class="share-row">
+        <button id="btn-copy-link" class="share-btn" type="button">Copy Link</button>
+        <button id="btn-share-x" class="share-btn share-btn-accent" type="button">Share on X</button>
+        <button id="btn-try-live" class="share-btn" type="button">Try Live X Post</button>
+      </div>
+    </section>
+
+    <!-- Bottom-center floating obsidian glass dock -->
+    <nav id="control-dock" class="control-dock hud-element" aria-label="Music box controls">
+      <div id="theme-swatches" class="theme-swatches" role="radiogroup" aria-label="Switch theme and musical scale"></div>
+
+      <span class="dock-divider" aria-hidden="true"></span>
+
+      <button id="btn-panel" class="source-trigger" type="button" aria-expanded="false" title="Sync any X post URL">
+        <span class="source-dot" aria-hidden="true"></span>
+        <span id="dock-handle" class="dock-handle">Sync X Post</span>
+        <span id="dock-count" class="dock-count">8 chimes</span>
+      </button>
+
+      <span class="dock-divider" aria-hidden="true"></span>
+
+      <div class="dock-actions">
+        <button id="btn-play" class="dock-icon is-active" type="button" title="Play / Pause (Space)" aria-label="Toggle playback" aria-pressed="true">
+          <svg id="icon-play" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" hidden>
+            <polygon points="6 4 20 12 6 20 6 4" />
+          </svg>
+          <svg id="icon-pause" viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16" rx="1" />
+            <rect x="14" y="4" width="4" height="16" rx="1" />
+          </svg>
+        </button>
+
+        <button id="btn-sound" class="dock-icon" type="button" title="Toggle Sound (M)" aria-label="Toggle audio mute" aria-pressed="false">
+          <svg id="icon-vol-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg id="icon-vol-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="22" y1="9" x2="16" y2="15" />
+            <line x1="16" y1="9" x2="22" y2="15" />
+          </svg>
+        </button>
+
+        <button id="btn-tempo" class="tempo-btn" type="button" title="Cycle playback tempo">1.0×</button>
+
+        <button id="btn-hide-ui" class="dock-icon" type="button" title="Pure View (H)" aria-label="Hide controls">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <button id="btn-restore-ui" class="restore-ui" type="button" hidden aria-label="Show controls">
+      ✦ Show Controls
+    </button>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

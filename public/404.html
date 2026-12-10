@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Starlight Music Box · Winding your X post…</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Starlight Music Box · Every X Post Has a Hidden Melody" />
+    <meta property="og:description" content="Append any X post URL to hear views, likes, reposts & real replies played on a celestial music box." />
+    <meta property="og:image" content="https://captsteven.github.io/starlight-music-box/poster.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Starlight Music Box · Every X Post Has a Hidden Melody" />
+    <meta name="twitter:description" content="Append any X post URL to hear your thread played on a glowing 16-tine celestial music box." />
+    <meta name="twitter:image" content="https://captsteven.github.io/starlight-music-box/poster.png" />
+    <style>
+      html, body {
+        margin: 0;
+        height: 100%;
+        background: #040406;
+        color: rgba(246, 240, 226, 0.72);
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+      }
+    </style>
+    <script>
+      (function () {
+        var raw = decodeURIComponent(window.location.pathname || '') + ' ' + decodeURIComponent(window.location.hash || '');
+        var match = raw.match(/(?:(?:https?:\/{1,2})?(?:(?:www|mobile)\.)?(?:x|twitter|fxtwitter|vxtwitter|fixupx|fixvx)\.com\/)?([A-Za-z0-9_]{1,32})\/status(?:es)?\/(\d{1,22})/i);
+        var base = '/starlight-music-box/';
+        if (!window.location.pathname.startsWith(base)) {
+          base = '/';
+        }
+        var targetParams = new URLSearchParams();
+        var currentParams = new URLSearchParams(window.location.search);
+        if (currentParams.get('style')) targetParams.set('style', currentParams.get('style'));
+
+        if (match) {
+          var canonical = 'https://x.com/' + match[1] + '/status/' + match[2];
+          targetParams.set('x', canonical);
+          window.location.replace(base + '?' + targetParams.toString());
+        } else {
+          window.location.replace(base);
+        }
+      })();
+    </script>
+  </head>
+  <body>✦ Winding your Starlight Music Box…</body>
+</html>
