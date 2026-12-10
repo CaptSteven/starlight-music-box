@@ -169,6 +169,25 @@ export async function fetchXPostForMusicBox(rawInput: string): Promise<XPostMusi
     throw new Error('Please paste a valid X post URL (e.g. https://x.com/user/status/123456).');
   }
 
+  // Preferred on Cloudflare Pages / custom domain: same-origin edge-cached proxy (/api/x)
+  if (typeof window !== 'undefined' && !/github\.io$/i.test(window.location.hostname)) {
+    try {
+      const qs = new URLSearchParams({ id: target.tweetId });
+      if (target.screenName) qs.set('user', target.screenName);
+      const edgeRes = await fetch(`/api/x?${qs.toString()}`, {
+        headers: { Accept: 'application/json' },
+      });
+      if (edgeRes.ok) {
+        const payload = (await edgeRes.json()) as { ok?: boolean; post?: XPostMusicSource };
+        if (payload?.ok && payload.post?.id) {
+          return payload.post;
+        }
+      }
+    } catch {
+      // Fall back to direct public API (e.g. local Vite dev)
+    }
+  }
+
   try {
     const convRes = await fetch(
       `https://api.fxtwitter.com/2/conversation/${encodeURIComponent(target.tweetId)}`,
