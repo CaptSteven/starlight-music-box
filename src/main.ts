@@ -86,8 +86,8 @@ synth.setRepostShimmer(currentComp.reverbRichness);
 
 function updateSoundIcons(): void {
   const audible = synth.isUnlocked() && !synth.isMuted();
-  iconVolOn.hidden = !audible;
-  iconVolOff.hidden = audible;
+  iconVolOn.toggleAttribute('hidden', !audible);
+  iconVolOff.toggleAttribute('hidden', audible);
   btnSound.classList.toggle('is-active', audible);
   btnSound.setAttribute('aria-pressed', String(audible));
   soundPromptBtn.classList.toggle('is-hidden', synth.isUnlocked());
@@ -95,8 +95,8 @@ function updateSoundIcons(): void {
 
 function updatePlayIcons(): void {
   const playing = boxCanvas.isPlaying();
-  iconPlay.hidden = playing;
-  iconPause.hidden = !playing;
+  iconPlay.toggleAttribute('hidden', playing);
+  iconPause.toggleAttribute('hidden', !playing);
   btnPlay.classList.toggle('is-active', playing);
   btnPlay.setAttribute('aria-pressed', String(playing));
 }
