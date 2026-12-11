@@ -13,8 +13,9 @@
     <meta name="twitter:title" content="Starlight Music Box · Every X Post & Bilibili Video Has a Hidden Melody" />
     <meta name="twitter:description" content="Append any X or Bilibili link to hear it played on a glowing 16-tine celestial music box." />
     <meta name="twitter:image" content="https://starlight-music-box.captsteven.workers.dev/poster.png" />
-    <script type="module" crossorigin src="./assets/index-CY0mzouF.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BdUuISXB.css">
+    <script>document.documentElement.classList.add('is-booting');</script>
+    <script type="module" crossorigin src="./assets/index-BV2c4P8o.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-y3rmwNpQ.css">
   </head>
   <body>
     <main id="stage" aria-label="Interactive celestial music box disc"></main>
@@ -57,6 +58,12 @@
       <span class="sound-prompt-icon" aria-hidden="true">♪</span>
       <span id="sound-prompt-text">Tap to unlock music box audio</span>
     </button>
+
+    <!-- Quiet centered loader shown only while fetching an appended X/Bilibili link -->
+    <div id="source-loader" class="source-loader" hidden aria-live="polite">
+      <span class="loader-star" aria-hidden="true">♪</span>
+      <span id="source-loader-text">Engraving starlight disc…</span>
+    </div>
 
     <!-- Singing reply lyric spotlight -->
     <section id="lyric-stage" class="lyric-stage hud-element" aria-live="polite">
