@@ -3,18 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>Starlight Music Box · Turn Any X Post Into a Celestial Melody</title>
-    <meta name="description" content="Append any X post URL to turn views, likes, reposts, and real replies into an interactive Swiss-style celestial music box." />
+    <title>Starlight Music Box · Turn Any X Post or Bilibili Video Into a Celestial Melody</title>
+    <meta name="description" content="Append any X post or Bilibili video URL to turn views, likes, shares, and real replies into an interactive Swiss-style celestial music box." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Starlight Music Box · Every X Post Has a Hidden Melody" />
-    <meta property="og:description" content="Views paint the starlight, likes engrave the melody, reposts weave the chords, and every real reply chimes on the brass comb." />
-    <meta property="og:image" content="https://captsteven.github.io/starlight-music-box/poster.png" />
+    <meta property="og:title" content="Starlight Music Box · Every X Post & Bilibili Video Has a Hidden Melody" />
+    <meta property="og:description" content="Views paint the starlight, likes engrave the melody, shares weave the chords, and every real reply chimes on the brass comb." />
+    <meta property="og:image" content="https://starlight-music-box.captsteven.workers.dev/poster.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Starlight Music Box · Every X Post Has a Hidden Melody" />
-    <meta name="twitter:description" content="Append any X post URL to hear your thread played on a glowing 16-tine celestial music box." />
-    <meta name="twitter:image" content="https://captsteven.github.io/starlight-music-box/poster.png" />
-    <script type="module" crossorigin src="./assets/index-Cd3c_gfq.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CC4__I9k.css">
+    <meta name="twitter:title" content="Starlight Music Box · Every X Post & Bilibili Video Has a Hidden Melody" />
+    <meta name="twitter:description" content="Append any X or Bilibili link to hear it played on a glowing 16-tine celestial music box." />
+    <meta name="twitter:image" content="https://starlight-music-box.captsteven.workers.dev/poster.png" />
+    <script type="module" crossorigin src="./assets/index-BETHBrSo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BdUuISXB.css">
   </head>
   <body>
     <main id="stage" aria-label="Interactive celestial music box disc"></main>
@@ -23,7 +23,7 @@
     <header id="brand-badge" class="hud-element">
       <div class="brand-row">
         <span class="brand-star" aria-hidden="true">✦</span>
-        <h1 class="brand-title">Starlight Music Box</h1>
+        <h1 id="brand-title" class="brand-title">Starlight Music Box</h1>
         <span id="theme-tag" class="theme-tag">Celestial Gold</span>
       </div>
       <div class="brand-meta">
@@ -31,8 +31,23 @@
         <span class="meta-sep">·</span>
         <span id="meta-scale">D Major9 · Heirloom Box</span>
       </div>
-      <div id="meta-source" class="meta-source">Append any X post URL · Every thread plays its own melody</div>
+      <div id="meta-source" class="meta-source">Append any X or Bilibili link · Every post or video plays its own melody</div>
     </header>
+
+    <!-- Top-right 5-language obsidian glass switcher -->
+    <div id="lang-switcher" class="lang-switcher hud-element">
+      <button id="btn-lang" class="lang-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Switch language">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19" />
+        </svg>
+        <span id="lang-label" class="lang-label">EN</span>
+        <svg class="lang-chevron" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+      <div id="lang-menu" class="lang-menu" role="listbox" aria-label="Switch language" hidden></div>
+    </div>
 
     <!-- Top-right subtle interaction hint -->
     <div id="gesture-hint" class="gesture-hint hud-element">Drag disc to wind · Tap ✦ to pluck a reply</div>
@@ -40,14 +55,14 @@
     <!-- Soft first-visit audio unlock prompt -->
     <button id="sound-prompt" class="sound-prompt hud-element" type="button">
       <span class="sound-prompt-icon" aria-hidden="true">♪</span>
-      <span>Tap to unlock music box audio</span>
+      <span id="sound-prompt-text">Tap to unlock music box audio</span>
     </button>
 
-    <!-- Singing reply lyric spotlight (illuminates smoothly whenever a reply pin strikes the comb) -->
+    <!-- Singing reply lyric spotlight -->
     <section id="lyric-stage" class="lyric-stage hud-element" aria-live="polite">
       <div id="lyric-card" class="lyric-card">
         <span class="lyric-star" aria-hidden="true">✦</span>
-        <p id="lyric-text" class="lyric-text">Every X post carries a hidden melody waiting to be spun…</p>
+        <p id="lyric-text" class="lyric-text">Every X post &amp; Bilibili video carries a hidden melody waiting to be spun…</p>
         <div class="lyric-meta">
           <span id="lyric-author" class="lyric-author">@starlight_box</span>
           <span id="lyric-likes" class="lyric-likes"></span>
@@ -55,12 +70,12 @@
       </div>
     </section>
 
-    <!-- Floating X Post & Disc Composer drawer -->
-    <section id="music-panel" class="music-panel hud-element" aria-label="X post music box controls" hidden>
+    <!-- Floating X / Bilibili Disc Composer drawer -->
+    <section id="music-panel" class="music-panel hud-element" aria-label="X and Bilibili music box controls" hidden>
       <div class="panel-header">
         <div>
-          <div class="panel-title">Engrave an X Post Disc</div>
-          <div id="bound-post-label" class="panel-subtitle">Append any X link to the URL, or paste a post below</div>
+          <div id="panel-title" class="panel-title">Engrave an X / Bilibili Disc</div>
+          <div id="bound-post-label" class="panel-subtitle">Append an X or Bilibili link to the URL, or paste one below</div>
         </div>
         <button id="btn-close-panel" class="icon-mini" type="button" title="Close panel" aria-label="Close panel">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -69,14 +84,14 @@
         </button>
       </div>
 
-      <!-- Paste X post URL -->
+      <!-- Paste X or Bilibili URL -->
       <form id="x-form" class="input-row" autocomplete="off">
         <input
           id="x-input"
           class="text-input"
           type="text"
-          placeholder="Paste an X post URL (x.com/user/status/...)…"
-          aria-label="X post URL"
+          placeholder="Paste an X or Bilibili URL (x.com / bilibili.com / BV / b23.tv)…"
+          aria-label="X or Bilibili URL"
         />
         <button id="btn-x-sync" class="action-btn" type="submit">Compose</button>
       </form>
@@ -86,22 +101,22 @@
       <div class="metric-grid">
         <div class="metric-chip">
           <span class="m-sym sym-sky">✦</span>
-          <span class="m-label">Views · Sky</span>
+          <span id="metric-label-0" class="m-label">Views · Sky</span>
           <strong id="val-views" class="m-val">84.2K</strong>
         </div>
         <div class="metric-chip">
           <span class="m-sym sym-melody">♪</span>
-          <span class="m-label">Likes · Tune</span>
+          <span id="metric-label-1" class="m-label">Likes · Tune</span>
           <strong id="val-likes" class="m-val">3.5K</strong>
         </div>
         <div class="metric-chip">
           <span class="m-sym sym-chord">◎</span>
-          <span class="m-label">Reposts · Harm</span>
+          <span id="metric-label-2" class="m-label">Reposts · Harm</span>
           <strong id="val-reposts" class="m-val">620</strong>
         </div>
         <div class="metric-chip">
           <span class="m-sym sym-reply">✧</span>
-          <span class="m-label">Replies · Chime</span>
+          <span id="metric-label-3" class="m-label">Replies · Chime</span>
           <strong id="val-replies" class="m-val">128</strong>
         </div>
       </div>
@@ -116,14 +131,15 @@
           placeholder="Write a note to engrave & chime on the disc…"
           aria-label="Compose a custom reply note"
         />
-        <button class="action-btn" type="submit">Pin Note</button>
+        <button id="btn-pin-note" class="action-btn" type="submit">Pin Note</button>
       </form>
 
-      <!-- Share & try real X post -->
+      <!-- Try live X / Bilibili & share -->
       <div class="share-row">
+        <button id="btn-try-live" class="share-btn" type="button">Try Live X</button>
+        <button id="btn-try-bili" class="share-btn" type="button">Try Bilibili</button>
         <button id="btn-copy-link" class="share-btn" type="button">Copy Link</button>
         <button id="btn-share-x" class="share-btn share-btn-accent" type="button">Share on X</button>
-        <button id="btn-try-live" class="share-btn" type="button">Try Live X Post</button>
       </div>
     </section>
 
@@ -133,9 +149,9 @@
 
       <span class="dock-divider" aria-hidden="true"></span>
 
-      <button id="btn-panel" class="source-trigger" type="button" aria-expanded="false" title="Sync any X post URL">
+      <button id="btn-panel" class="source-trigger" type="button" aria-expanded="false" title="Sync any X post or Bilibili video URL">
         <span class="source-dot" aria-hidden="true"></span>
-        <span id="dock-handle" class="dock-handle">Sync X Post</span>
+        <span id="dock-handle" class="dock-handle">Sync X / Bili</span>
         <span id="dock-count" class="dock-count">8 chimes</span>
       </button>
 
